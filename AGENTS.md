@@ -150,11 +150,12 @@ make release-check
   The script itself lives in the core repository (`understudy/bin/consumer-smoke`) —
   one copy, checked out by this workflow; run the whole family from local
   checkouts with `bin/understudy-consumer-smoke` in the workspace repository.
-- **CI workflows are SHA-pinned.** Every `uses:` in `.github/workflows/*.yml`
-  references a 40-char commit SHA with a `# vN` trailing comment. Never revert
-  to floating `@vN` tags. Updates go through Dependabot. Workflows carry
-  `permissions: { contents: read }` and `persist-credentials: false` on every
-  checkout. Verify with `zizmor --persona=auditor .github/`.
+- **CI steps live in [`rasuvaeff/ci`](https://github.com/rasuvaeff/ci).** The
+  workflows here keep the jobs, their names and the PHP matrix, and call
+  `rasuvaeff/ci/<action>@v1`. Fix a step there, not here. Job names are
+  required checks and `release.yml` looks them up: do not rename them. Any
+  other `uses:` must reference a 40-char commit SHA with a `# vN` comment.
+  Verify with `zizmor --persona=auditor .github/`.
 
 ## When you finish
 
